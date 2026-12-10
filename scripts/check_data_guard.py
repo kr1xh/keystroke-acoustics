@@ -23,7 +23,7 @@ def check(paths: list[str]) -> list[str]:
 
 def tracked(all_files: bool) -> list[str]:
     cmd = ["git", "ls-files"] if all_files else ["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR"]
-    return [l for l in subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, check=True).stdout.splitlines() if l]
+    return [f for f in subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, check=True).stdout.splitlines() if f]
 
 
 def main(argv=None) -> int:
